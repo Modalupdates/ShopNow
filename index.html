@@ -1,0 +1,448 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ShopNow Enterprise</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================
+     LOGIN MODAL (ADDON)
+========================= -->
+<div id="auth-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:9999;">
+
+  <div style="background:white; padding:20px; width:300px; border-radius:10px;">
+
+    <h3>Login / Signup</h3>
+
+    <input placeholder="Email" style="width:100%; padding:10px; margin:5px 0;">
+    <input placeholder="Password" type="password" style="width:100%; padding:10px; margin:5px 0;">
+
+    <button onclick="loginUser()" style="width:100%; padding:10px; background:#111827; color:white;">
+      Login
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     AMAZON STYLE HEADER
+========================= -->
+<header class="header">
+
+  <div class="header-inner">
+
+    <!-- LOGO -->
+    <a href="index.html" class="logo">
+      ShopNow
+    </a>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search premium products..."
+      >
+
+    </div>
+
+    <!-- CART -->
+    <div class="cart-btn" onclick="toggleCart()">
+
+      🛒 Cart
+      <span id="cart-count">0</span>
+
+    </div>
+
+    <!-- DARK MODE TOGGLE (ADDON) -->
+    <<!-- DARK MODE PILL TOGGLE -->
+<div class="toggle-wrapper">
+  <span class="toggle-icon">🌙</span>
+  
+  <label class="switch">
+    <input type="checkbox" id="darkToggle" onclick="toggleDarkMode()">
+    <span class="slider"></span>
+  </label>
+  
+  <span class="toggle-icon">☀️</span>
+</div>
+
+  </div>
+
+</header>
+
+<!-- =========================
+     CATEGORY BAR
+========================= -->
+<section class="category-bar">
+
+  <div class="category-inner">
+
+    <!-- PAGE LINKS -->
+    <div class="page-links">
+
+      <a href="index.html">Home</a>
+
+      <a href="about.html">About</a>
+
+      <a href="contact.html">Contact</a>
+
+      <a href="faq.html">FAQ</a>
+
+      <a href="privacy.html">Privacy</a>
+
+      <a href="terms.html">Terms</a>
+
+      <a href="checkout.html">Checkout</a>
+
+      <a href="product.html">Product</a>
+
+      <a href="admin.html">Admin</a>
+
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-links">
+
+      <button onclick="filterCategory('all')">
+        All
+      </button>
+
+      <button onclick="filterCategory('electronics')">
+        Electronics
+      </button>
+
+      <button onclick="filterCategory('fashion')">
+        Fashion
+      </button>
+
+      <button onclick="filterCategory('accessories')">
+        Accessories
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+<section class="hero">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <h1>Enterprise Ecommerce Experience</h1>
+
+    <p>
+      Premium products with modern shopping experience.
+    </p>
+
+    <button onclick="scrollToProducts()">
+      Shop Now
+    </button>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     MAIN LAYOUT
+========================= -->
+<section class="main" id="products-section">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2>Categories</h2>
+
+    <button onclick="filterCategory('all')">
+      All Products
+    </button>
+
+    <button onclick="filterCategory('electronics')">
+      Electronics
+    </button>
+
+    <button onclick="filterCategory('fashion')">
+      Fashion
+    </button>
+
+    <button onclick="filterCategory('accessories')">
+      Accessories
+    </button>
+
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="top-bar">
+
+      <h2>Featured Products</h2>
+
+      <p id="result-count"></p>
+
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="product-list" class="product-grid"></div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     CART PANEL
+========================= -->
+<div class="cart-panel" id="cart-panel">
+
+  <div class="cart-header">
+
+    <h2>Your Cart</h2>
+
+    <button class="cart-close" onclick="toggleCart()">
+      Close
+    </button>
+
+  </div>
+
+  <!-- CART ITEMS -->
+  <div class="cart-items" id="cart-items"></div>
+
+  <!-- PAYMENT UI (ADDON) -->
+  <div id="payment-ui" style="display:none; padding:10px;">
+
+    <h4>Payment Method</h4>
+
+    <select id="payment-method" style="width:100%; padding:10px;">
+      <option>Card</option>
+      <option>PayPal</option>
+      <option>Bank Transfer</option>
+    </select>
+
+    <input placeholder="Card Number" style="width:100%; padding:10px; margin-top:5px;">
+    <input placeholder="MM/YY" style="width:100%; padding:10px; margin-top:5px;">
+    <input placeholder="CVV" style="width:100%; padding:10px; margin-top:5px;">
+
+    <button onclick="processPayment()" style="width:100%; padding:12px; margin-top:10px; background:#2563eb; color:white;">
+      Pay Now
+    </button>
+
+  </div>
+
+  <!-- CART FOOTER -->
+  <div class="cart-footer">
+
+    <h3>
+      Total:
+      $<span id="cart-total">0</span>
+    </h3>
+
+    <button class="checkout-btn" onclick="openCheckout()">
+      <a href="checkout.html"><h1>
+  Proceed To Checkout</h1></a>
+</button>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     PRODUCT MODAL
+========================= -->
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <span class="close-modal" onclick="closeModal()">
+      &times;
+    </span>
+
+    <img id="modal-image">
+
+    <div class="modal-content">
+
+      <h2 id="modal-title"></h2>
+
+      <p class="modal-price" id="modal-price"></p>
+
+      <p class="modal-category" id="modal-category"></p>
+
+      <p class="modal-description">
+        Premium enterprise-level product quality.
+      </p>
+
+      <!-- REVIEWS (ADDON) -->
+      <div class="reviews">
+        <h4>Customer Reviews</h4>
+        <p>⭐️⭐️⭐️⭐️⭐️ Excellent product - John</p>
+        <p>⭐️⭐️⭐️⭐️ Good value - Sarah</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ Premium feel - David</p>
+      </div>
+
+      <button id="modal-btn">
+        Add To Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =========================
+     TOAST NOTIFICATION
+========================= -->
+<div class="toast" id="toast">
+  Product added to cart
+</div>
+
+<!-- =========================
+     USER DASHBOARD (ADDON)
+========================= -->
+<section id="user-dashboard" style="display:none; padding:20px;">
+  <h2>User Dashboard</h2>
+  <p>Welcome User</p>
+  <p>Total Orders: <span id="total-orders">0</span></p>
+</section>
+
+<!-- =========================
+     ADMIN DASHBOARD (ADDON)
+========================= -->
+<section id="admin-dashboard" style="display:none; padding:20px;">
+  <h2>Admin Dashboard</h2>
+  <p>Total Sales: $0</p>
+  <p>Total Users: 0</p>
+</section>
+
+<!-- =========================
+     ANALYTICS (ADDON)
+========================= -->
+<section id="analytics" style="padding:20px;">
+  <h2>Analytics</h2>
+  <canvas id="salesChart"></canvas>
+</section>
+
+<!-- =========================
+     ORDER HISTORY (ADDON)
+========================= -->
+<section id="order-history" style="padding:20px;">
+  <h2>Order History</h2>
+  <p>No orders yet</p>
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div>
+      <h3>ShopNow</h3>
+      <p>Premium ecommerce frontend experience.</p>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <p>About</p>
+      <p>Support</p>
+      <p>Careers</p>
+    </div>
+
+    <div>
+      <h4>Legal</h4>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+      <p>Trademark</p>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 ShopNow™ Enterprise. All Rights Reserved.
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+<!-- =========================
+     CHECKOUT MODAL
+========================= -->
+<div id="checkout-modal" class="modal">
+  
+  <div class="modal-box">
+    
+    <span class="close-modal" onclick="closeCheckout()">&times;</span>
+    
+    <h2>Checkout</h2>
+    
+    <div id="checkout-items"></div>
+    
+    <h3>Total: $<span id="checkout-total">0</span></h3>
+    
+    <button onclick="openPayment()">
+      Proceed to Payment
+    </button>
+    
+  </div>
+  
+</div>
+
+<!-- =========================
+     PAYMENT MODAL (ENHANCED)
+========================= -->
+<div id="payment-modal" class="modal">
+  
+  <div class="modal-box">
+    
+    <span class="close-modal" onclick="closePayment()">&times;</span>
+    
+    <h2>Secure Payment</h2>
+    
+    <input id="cardNumber" placeholder="Card Number">
+    <input id="expiry" placeholder="MM/YY">
+    <input id="cvv" placeholder="CVV">
+    
+    <button onclick="processPayment()">
+      Pay Now
+    </button>
+    
+  </div>
+  
+</div>
+
+<!-- =========================
+     SUCCESS MODAL
+========================= -->
+<div id="success-modal" class="modal">
+  
+  <div class="modal-box">
+    
+    <h2>🎉 Payment Successful</h2>
+    
+    <p>Your order has been placed successfully.</p>
+    
+    <button onclick="closeSuccess()">
+      Continue Shopping
+    </button>
+    
+  </div>
+  
+</div>
+
+</body>
+</html>
